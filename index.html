@@ -709,7 +709,7 @@ section[data-page].page-active{animation:pageInUp .45s ease;}
 .pq-label{font:700 .66rem 'Inter',sans-serif; letter-spacing:.22em; text-transform:uppercase; color:#2FA59A; white-space:nowrap;}
 .pq-text{margin:0; font-family:'Fraunces',serif; font-style:italic; font-size:clamp(1.05rem,1.7vw,1.3rem); line-height:1.6; color:#EDEFF2;}
 .pq-accent{margin:12px 0 0; font-family:'Fraunces',serif; font-style:italic; font-weight:600; font-size:clamp(1.2rem,2.1vw,1.6rem); line-height:1.35; color:#D9B84A;}
-.pq-accent span{background:linear-gradient(transparent 70%, rgba(217,184,74,.18) 70%); -webkit-box-decoration-break:clone; box-decoration-break:clone; padding:0 3px;}
+.pq-accent span{background:none; padding:0;}
 .pq-cap{margin-top:16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px;}
 .pq-rule{width:40px; height:3px; border-radius:2px; background:#2FA59A;}
 .pq-cap strong{font:700 .95rem 'Inter',sans-serif; color:#F5F1E6;}
@@ -781,6 +781,35 @@ section[data-page].page-active{animation:pageInUp .45s ease;}
 .cred-black .showcase-head{border-bottom-color:rgba(255,255,255,.18);}
 .cred-black .showcase-head p{color:rgba(237,239,242,.74);}
 .cred-black .showcase-kicker{color:#D9B84A;}
+.bl-short{display:none;}
+/* Phone: IMC and PMI credentials as compact shelf rows (no narratives) */
+@media (max-width:700px){
+ .cred-panel:not(.cred-black) .cert-feature{gap:0 !important;}
+ .cred-panel:not(.cred-black) .cert-card{display:grid; grid-template-columns:100px 1fr; gap:14px; align-items:start; background:transparent !important; border:0; border-bottom:1px solid rgba(255,255,255,.12); border-radius:0; padding:16px 0; box-shadow:none !important; overflow:visible;}
+ .cred-panel:not(.cred-black) .cert-card:first-child{padding-top:0;}
+ .cred-panel:not(.cred-black) .cert-card:last-child{border-bottom:0; padding-bottom:0;}
+ .cred-panel:not(.cred-black) .cert-card:hover{transform:none;}
+ .cred-panel:not(.cred-black) .cert-frame{padding:0 !important; background:none; overflow:visible;}
+ .cred-panel:not(.cred-black) .cert-frame img{width:100px !important; max-height:none !important; height:auto; transform:none !important; box-shadow:0 0 0 2px #F5F1E6, 0 0 0 3px #C9A227, 0 8px 16px rgba(0,0,0,.35);}
+ .cred-panel:not(.cred-black) .cert-zoom{display:none;}
+ .cred-panel:not(.cred-black) .cert-body{padding:0;}
+ .cred-panel:not(.cred-black) .cert-head{display:flex; flex-direction:column; align-items:flex-start; gap:6px; margin-bottom:10px;}
+ .cred-panel:not(.cred-black) .cert-head .medal{display:none;}
+ .cred-panel:not(.cred-black) .bl-full{display:none;}
+ .cred-panel:not(.cred-black) .bl-short{display:inline;}
+ .cred-panel:not(.cred-black) .cert-head .badge-line{display:inline-block; background:#C9A227; color:#0B1B26; font-size:.58rem; letter-spacing:.06em; line-height:1.4; padding:3px 8px; border-radius:4px; margin-bottom:6px;}
+ .cred-panel:not(.cred-black) .cert-head h4{font-size:.95rem; line-height:1.3; color:#EDEFF2;}
+ .cred-panel:not(.cred-black) .cert-status{font-size:.6rem; padding:2px 8px;}
+ .cred-panel:not(.cred-black) .cert-desc, .cred-panel:not(.cred-black) .cert-actions{display:none;}
+ .cred-panel:not(.cred-black) .cert-ref{margin:0; font-size:.74rem; line-height:1.45; color:#EDEFF2; background:rgba(255,255,255,.06); border-left:3px solid #C9A227; border-radius:0 8px 8px 0; padding:8px 10px;}
+ /* cream Tier II keeps its light background */
+ .cred-cream .cert-card{border-bottom-color:rgba(11,27,38,.12) !important;}
+ .cred-cream .cert-head h4, .cred-cream .cert-ref{color:#0B1B26 !important;}
+ .cred-cream .cert-ref{background:rgba(11,27,38,.05) !important;}
+ [data-theme="dark"] .cred-cream .cert-card{border-bottom-color:rgba(255,255,255,.12) !important;}
+ [data-theme="dark"] .cred-cream .cert-head h4, [data-theme="dark"] .cred-cream .cert-ref{color:#EDEFF2 !important;}
+ [data-theme="dark"] .cred-cream .cert-ref{background:rgba(255,255,255,.06) !important;}
+}
 /* PMI certificate cards */
 .cert-feature-imc{}
 .cert-feature-imc{margin-bottom:22px;}
@@ -1960,7 +1989,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();})
           <div class="cert-head">
             <span class="medal"><span>FIMC</span></span>
             <div>
-              <span class="badge-line">Institute of Management Consultants, Nigeria (IMC-Nigeria)</span>
+              <span class="badge-line"><span class="bl-full">Institute of Management Consultants, Nigeria (IMC-Nigeria)</span><span class="bl-short">IMC-Nigeria &middot; 2026</span></span>
               <h4>Fellow of the Institute of Management Consultants (FIMC)</h4>
             </div>
             <span class="cert-status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.4 1.8 3 .1.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3 .1L12 21.5l-2.4-1.8-3-.1-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3-.1z" fill="currentColor"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" fill="none" stroke="#0B1B26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Fellow</span>
@@ -1981,7 +2010,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();})
           <div class="cert-head">
             <span class="medal"><span>CMC</span></span>
             <div>
-              <span class="badge-line">Institute of Management Consultants, Nigeria (IMC-Nigeria)</span>
+              <span class="badge-line"><span class="bl-full">Institute of Management Consultants, Nigeria (IMC-Nigeria)</span><span class="bl-short">IMC-Nigeria &middot; 2026</span></span>
               <h4>Certified Management Consultant (CMC)</h4>
             </div>
             <span class="cert-status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.4 1.8 3 .1.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3 .1L12 21.5l-2.4-1.8-3-.1-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3-.1z" fill="currentColor"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" fill="none" stroke="#0B1B26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Certified</span>
@@ -2003,7 +2032,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();})
           <div class="cert-head">
             <span class="medal"><span>CPMC</span></span>
             <div>
-              <span class="badge-line">Institute of Management Consultants, Nigeria (IMC-Nigeria)</span>
+              <span class="badge-line"><span class="bl-full">Institute of Management Consultants, Nigeria (IMC-Nigeria)</span><span class="bl-short">IMC-Nigeria &middot; 2026</span></span>
               <h4>Certified Professional Management Consultant (CPMC)</h4>
             </div>
             <span class="cert-status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.4 1.8 3 .1.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3 .1L12 21.5l-2.4-1.8-3-.1-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3-.1z" fill="currentColor"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" fill="none" stroke="#0B1B26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Licensed</span>
@@ -2032,7 +2061,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();})
           <div class="cert-head">
             <span class="medal"><span>PMP</span></span>
             <div>
-              <span class="badge-line">Project Management Institute (PMI)</span>
+              <span class="badge-line"><span class="bl-full">Project Management Institute (PMI)</span><span class="bl-short">Project Management Institute</span></span>
               <h4>Project Management Professional (PMP)&reg;</h4>
             </div>
             <span class="cert-status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.4 1.8 3 .1.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3 .1L12 21.5l-2.4-1.8-3-.1-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3-.1z" fill="currentColor"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" fill="none" stroke="#0B1B26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Active</span>
@@ -2053,7 +2082,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();})
           <div class="cert-head">
             <span class="medal"><span>PMO</span></span>
             <div>
-              <span class="badge-line">Project Management Institute (PMI)</span>
+              <span class="badge-line"><span class="bl-full">Project Management Institute (PMI)</span><span class="bl-short">Project Management Institute</span></span>
               <h4>PMO Certified Professional (PMI-PMOCP)&trade;</h4>
             </div>
             <span class="cert-status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.4 1.8 3 .1.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3 .1L12 21.5l-2.4-1.8-3-.1-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3-.1z" fill="currentColor"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" fill="none" stroke="#0B1B26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Active</span>
